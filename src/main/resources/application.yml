@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: microservice-transfer
+  r2dbc:
+    url: ${R2DBC_URL:r2dbc:postgresql://localhost:5432/transfer_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  flyway:
+    enabled: true
+    url: ${JDBC_URL:jdbc:postgresql://localhost:5432/transfer_db}
+    user: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
